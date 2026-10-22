@@ -103,22 +103,13 @@ Customize available commit types:
 }
 ```
 
-## 📸 Screenshots
+## Screenshots
 
-### Form Mode
-![Form Mode](https://via.placeholder.com/800x600/1e1e1e/ffffff?text=Form+Mode+Screenshot)
+![Commit Assistant form with Conventional Commit fields and AI Generate](images/commit-assistant-demo.png)
 
-*Structured form with conventional commit fields and AI assistance*
+Open Commit Assistant from Source Control, choose **Form**, and enter the type, scope, and description. **AI Generate** can fill fields from your changes after you configure an AI provider.
 
-### Text Mode  
-![Text Mode](https://via.placeholder.com/800x600/1e1e1e/ffffff?text=Text+Mode+Screenshot)
-
-*Free text editor with auto-growing textarea and flag support*
-
-### Settings
-![Settings](https://via.placeholder.com/800x600/1e1e1e/ffffff?text=Settings+Screenshot)
-
-*Comprehensive settings for AI configuration and commit types*
+**Save Commit** writes the message to the Git commit input. Review the message and create the commit in Source Control. The image uses example changes.
 
 ## 🏗️ Architecture
 
