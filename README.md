@@ -33,6 +33,7 @@ Built with **Svelte + TypeScript + Tailwind CSS** for optimal performance, maint
 - **Context-aware suggestions** based on your code changes
 - **Configurable AI models** (GPT-4, GPT-3.5, Gemini Pro, etc.)
 - **Field-specific generation** for targeted assistance
+- **Form mode** also accepts valid commit JSON in the assistant message when a provider omits the requested tool call.
 
 ### 🎨 **Modern UI/UX**
 - **VS Code theme integration** - perfectly matches your editor's appearance
@@ -171,7 +172,7 @@ npm run build:watch
 ### Testing
 
 ```bash
-# Run tests (if available)
+# Run the form generation tests offline
 npm test
 
 # Package extension for testing

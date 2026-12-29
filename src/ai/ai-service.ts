@@ -1,6 +1,6 @@
 import { createOpenAI } from '@ai-sdk/openai'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
-import { streamText, generateObject } from 'ai'
+import { streamText, generateObject, wrapLanguageModel, type LanguageModelV1Middleware } from 'ai'
 import { z } from 'zod'
 import { generateFormPrompt, generateTextPrompt } from './prompts'
 import { Logger } from '../utils/logger'
@@ -142,6 +142,34 @@ export async function generateCommitMessage(provider: string, apiKey: string, mo
   return result
 }
 
+const jsonContentFallback: LanguageModelV1Middleware = {
+  async wrapGenerate({ doGenerate, params }) {
+    const result = await doGenerate()
+    if (
+      params.mode.type !== 'object-tool' ||
+      result.toolCalls?.length ||
+      result.finishReason !== 'stop' ||
+      !result.text?.trimStart().startsWith('{')
+    ) {
+      return result
+    }
+
+    // Some providers put the requested object in message.content. Pass it through
+    // generateObject's normal JSON parser and form schema without another request.
+    return {
+      ...result,
+      toolCalls: [
+        {
+          toolCallType: 'function',
+          toolCallId: result.response?.id ?? 'json-content',
+          toolName: params.mode.tool.name,
+          args: result.text,
+        },
+      ],
+    }
+  },
+}
+
 export async function generateStructuredCommitMessage(
   provider: string,
   apiKey: string,
@@ -192,7 +220,7 @@ export async function generateStructuredCommitMessage(
   })
 
   const { object } = await generateObject({
-    model: client(model),
+    model: wrapLanguageModel({ model: client(model), middleware: jsonContentFallback }),
     schema,
     prompt,
   })
