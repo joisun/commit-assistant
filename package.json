@@ -141,6 +141,7 @@
   "scripts": {
     "vscode:prepublish": "npm run build",
     "compile": "tsc -p ./",
+    "test": "npm run compile && node --test",
     "watch": "tsc -watch -p ./",
     "build:webview": "rollup -c",
     "build": "npm run compile && npm run build:webview",
